@@ -124,12 +124,12 @@ Index: openwrt/target/linux/ramips/dts/mt7628an_sensecap_wm7628n.dts
 +		};
 +	};
 +	spidev@1 {
-+		compatible = "rohm,dh2228fv";
++		compatible = "semtech,sx1301";
 +		reg = <1>;
 +		spi-max-frequency = <10000000>;
 +	};
 +	spidev@2 {
-+		compatible = "rohm,dh2228fv";
++		compatible = "semtech,sx1301";
 +		reg = <2>;
 +		spi-max-frequency = <10000000>;
 +	};
@@ -147,32 +147,35 @@ Index: openwrt/target/linux/ramips/image/mt76x8.mk
 ===================================================================
 --- openwrt.orig/target/linux/ramips/image/mt76x8.mk
 +++ openwrt/target/linux/ramips/image/mt76x8.mk
-@@ -1178,3 +1178,10 @@ define Device/zyxel_keenetic-extra-ii
- 	check-size | zyimage -d 6162 -v "ZyXEL Keenetic Extra II"
+@@ -521,6 +521,13 @@ define Device/rakwireless_rak633
  endef
- TARGET_DEVICES += zyxel_keenetic-extra-ii
-+
+ TARGET_DEVICES += rakwireless_rak633
+
 +define Device/sensecap_wm7628n
 +  IMAGE_SIZE := 32448k
 +  DEVICE_VENDOR := SenseCAP
 +  DEVICE_MODEL := WM7628N
 +endef
 +TARGET_DEVICES += sensecap_wm7628n
++
+ define Device/ravpower_rp-wd009
+   IMAGE_SIZE := 14272k
+   DEVICE_VENDOR := RAVPower
 Index: openwrt/target/linux/ramips/mt76x8/base-files/etc/board.d/01_leds
 ===================================================================
 --- openwrt.orig/target/linux/ramips/mt76x8/base-files/etc/board.d/01_leds
 +++ openwrt/target/linux/ramips/mt76x8/base-files/etc/board.d/01_leds
-@@ -197,6 +197,10 @@ zyxel,keenetic-extra-ii)
- 	ucidef_set_led_netdev "wifi_led" "wifi" "green:wifi" "wlan0"
- 	ucidef_set_led_switch "internet" "internet" "green:internet" "switch0" "0x01"
+@@ -70,6 +70,10 @@ oraybox,x1)
+ rakwireless,rak633)
+ 	ucidef_set_led_netdev "wifi_led" "wifi" "blue:wifi" "wlan0"
  	;;
 +sensecap,wm7628n)
 +	ucidef_set_led_netdev "wifi_led" "wifi" "green:wlan" "wlan0"
 +	ucidef_set_led_switch "wan" "wan" "green:wan" "switch0" "0x01"
 +	;;
- esac
- 
- board_config_flush
+ tama,w06)
+ 	ucidef_set_led_netdev "wan" "WAN" "green:wan" "eth0"
+ 	ucidef_set_led_wlan "wlan" "WLAN" "green:wlan" "phy0tpt"
 Index: openwrt/target/linux/ramips/mt76x8/base-files/etc/board.d/02_network
 ===================================================================
 --- openwrt.orig/target/linux/ramips/mt76x8/base-files/etc/board.d/02_network
