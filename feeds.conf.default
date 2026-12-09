@@ -1,4 +1,4 @@
-src-git packages https://git.openwrt.org/feed/packages.git^093d551675b1119a06ef224d419905e8d6b2af1a
-src-git luci https://git.openwrt.org/project/luci.git^75a306df84a020c57a631ef5b4c02ace56d93387
-src-git routing https://git.openwrt.org/feed/routing.git^48c808034414a2112cf9d5261a20a320e8d0d170
+src-git packages https://git.openwrt.org/feed/packages.git^edfb777ba8f968e7b937bc887ec9016441145f1a
+src-git luci https://git.openwrt.org/project/luci.git^beae2460a7251e7060bc7d4bd0ca697f8b0c03fc
+src-git routing https://git.openwrt.org/feed/routing.git^bfe1c696846e6c5bf69df97d155f639879cf9729
 src-link chirpstack /workdir/feeds/chirpstack-openwrt-feed
